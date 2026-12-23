@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-white: #fdf4dc;
+  --color-warm-ivory: #fffbf0;
+  --color-warm-linen: #f4e9cc;
+  --color-royal-purple: #533a71;
+  --color-royal-purple-dark: #412c5b;
+  --color-royal-purple-deep: #251a33;
+  --color-soft-lavender: #a799b7;
+  --color-soft-lavender-light: #e7e1ee;
+  --color-ink-muted: #5f5070;
+
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #fdf4dc;
+    color: #251a33;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    outline-color: #533a71;
+  }
+
+  :focus-visible {
+    outline: 2px solid #533a71;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes vibora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vibora-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vibora-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: vibora-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: vibora-fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop {
+  animation: vibora-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vibora-card {
+  background-color: #fffbf0;
+  border: 1px solid rgba(83, 58, 113, 0.12);
+  border-radius: 20px;
+}
+
+.vibora-shadow {
+  box-shadow: 0 12px 32px -18px rgba(83, 58, 113, 0.28);
+}
+
+.vibora-shadow-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vibora-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -20px rgba(83, 58, 113, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-pop,
+  .vibora-shadow-hover {
+    animation: none !important;
+    transition: none !important;
+  }
+}
