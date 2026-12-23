@@ -1,0 +1,6 @@
+{
+  "name": "VIBORA",
+  "description": "Connect. Share. Inspire. A modern visual social media platform built with warm white, deep royal purple, and soft lavender aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
